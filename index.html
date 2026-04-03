@@ -1,227 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flui — Organização Financeira para Cripto na Solana</title>
+  <meta name="description" content="Flui é um agregador de carteiras Solana que transforma dados on-chain em relatórios financeiros claros. Controle suas finanças em cripto, gere relatórios para declaração de IR e proteja seus documentos como NFT.">
+  <meta name="keywords" content="Solana, carteira cripto, relatório financeiro, imposto de renda cripto, NFT, organização financeira, blockchain">
+  <meta name="author" content="Flui">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://numadessas.github.io/flui/">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-*{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --or:#e8702a;--gr:#2ea043;--pu:#734578;
-  --or-dim:rgba(232,112,42,0.09);--gr-dim:rgba(46,160,67,0.09);--pu-dim:rgba(115,69,120,0.09);
-  --or-b:rgba(232,112,42,0.28);--gr-b:rgba(46,160,67,0.3);--pu-b:rgba(115,69,120,0.3);
-  --bg:#f5f3f0;--surf:#ffffff;--bdr:rgba(0,0,0,0.09);
-  --txt:#1a1714;--muted:#7a746e;--lbl:#5a554f;
-}
-.F{font-family:'Sora',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--bdr);background:rgba(255,255,255,0.96);position:sticky;top:0;z-index:100;}
-.logo-txt{font-size:21px;font-weight:600;letter-spacing:-0.5px;color:var(--txt);}
-.logo-txt em{font-style:normal;color:var(--or);}
-.ntabs{display:flex;gap:3px;background:var(--bg);padding:3px;border-radius:10px;border:1px solid var(--bdr);}
-.ntab{padding:6px 15px;font-size:12px;font-weight:500;border-radius:7px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;}
-.ntab.on{background:white;color:var(--txt);border:1px solid var(--bdr);box-shadow:0 1px 3px rgba(0,0,0,0.06);}
-.wchip{display:flex;align-items:center;gap:7px;padding:6px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--lbl);}
-.wdot{width:6px;height:6px;border-radius:50%;background:var(--gr);}
-.wrap{padding:18px 22px;}
-.view{display:none;}
-.view.on{display:block;}
-.hero{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.hero-greet{font-size:11px;color:var(--muted);margin-bottom:5px;}
-.hero-bal{font-size:34px;font-weight:600;letter-spacing:-1px;color:var(--txt);}
-.hero-bal span{font-size:17px;color:var(--muted);font-weight:400;}
-.hero-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;margin-top:8px;background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
-.hstats{display:flex;gap:24px;}
-.hsl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:3px;}
-.hsv{font-size:16px;font-weight:500;}
-.hsv.g{color:var(--gr);}
-.hsv.o{color:var(--or);}
-.hsv.p{color:var(--pu);}
-.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px;}
-.mc{background:var(--surf);border:1px solid var(--bdr);border-radius:11px;padding:14px 16px;}
-.mc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;}
-.mc-val{font-size:20px;font-weight:600;letter-spacing:-0.5px;}
-.mc-val.g{color:var(--gr);}
-.mc-val.o{color:var(--or);}
-.mc-val.p{color:var(--pu);}
-.mc-sub{font-size:10px;color:var(--muted);margin-top:3px;}
-.mc-bar{height:2px;border-radius:2px;margin-top:10px;}
-.mc-bar.g{background:var(--gr);}
-.mc-bar.o{background:var(--or);}
-.mc-bar.p{background:var(--pu);}
-.mc-bar.w{background:linear-gradient(90deg,var(--or),var(--gr));}
-.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
-.fcard{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;}
-.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.ctitle{font-size:11px;font-weight:500;color:var(--lbl);text-transform:uppercase;letter-spacing:0.6px;}
-.cbadge{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--bdr);color:var(--muted);cursor:pointer;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;}
-.cbadge:hover{border-color:var(--or-b);color:var(--or);}
-.stabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:8px;margin-bottom:12px;}
-.stab{padding:5px 12px;font-size:11px;border-radius:6px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;flex:1;text-align:center;}
-.stab.on{background:white;color:var(--txt);border:1px solid var(--bdr);}
-.wlist{display:flex;flex-direction:column;gap:7px;}
-.wi{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;cursor:pointer;transition:border-color 0.2s;}
-.wi:hover{border-color:var(--or-b);}
-.wi.sel{border-color:var(--or-b);background:var(--or-dim);}
-.wl2{display:flex;align-items:center;gap:9px;}
-.wav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
-.wav.a{background:var(--or-dim);color:var(--or);}
-.wav.b{background:var(--gr-dim);color:var(--gr);}
-.wav.c{background:var(--pu-dim);color:var(--pu);}
-.wname{font-size:12px;font-weight:500;color:var(--txt);}
-.waddr{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);}
-.wbal{text-align:right;}
-.wusd{font-size:12px;font-weight:600;color:var(--txt);}
-.wsol{font-size:10px;color:#9945FF;margin-top:1px;font-family:'JetBrains Mono',monospace;}
-.cw-list{display:flex;flex-direction:column;gap:7px;}
-.cw-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;}
-.cw-left{display:flex;align-items:center;gap:9px;}
-.cw-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
-.cw-av.e1{background:rgba(56,189,248,0.12);color:#0284c7;}
-.cw-av.e2{background:var(--gr-dim);color:var(--gr);}
-.cw-av.e3{background:var(--pu-dim);color:var(--pu);}
-.cw-name{font-size:12px;font-weight:500;color:var(--txt);}
-.cw-sub{font-size:10px;color:var(--muted);}
-.cw-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;margin-bottom:3px;}
-.cw-badge.rec{background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
-.cw-badge.occ{background:var(--or-dim);color:var(--or);border:1px solid var(--or-b);}
-.cw-total{font-size:12px;font-weight:600;color:var(--gr);}
-.cw-freq{font-size:10px;color:var(--muted);}
-.tlist{display:flex;flex-direction:column;}
-.trow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bdr);}
-.trow:last-child{border:none;}
-.tico{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
-.tico.sol{background:rgba(153,69,255,0.1);color:#9945FF;}
-.tico.usdc{background:var(--or-dim);color:var(--or);}
-.tico.jup{background:var(--gr-dim);color:var(--gr);}
-.tico.ray{background:rgba(220,38,38,0.08);color:#dc2626;}
-.tinfo{flex:1;}
-.tname{font-size:12px;font-weight:500;color:var(--txt);}
-.tamt{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
-.tbar{width:48px;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;}
-.tbar-f{height:100%;border-radius:2px;}
-.tusd{font-size:12px;font-weight:500;min-width:56px;text-align:right;color:var(--txt);}
-.tchg{font-size:10px;text-align:right;}
-.tchg.up{color:var(--gr);}
-.tchg.dn{color:#dc2626;}
-.csect{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;margin-bottom:13px;}
-.fbtns{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap;}
-.fbtn{padding:5px 12px;font-size:11px;border-radius:20px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;}
-.fbtn.on-g{background:var(--gr-dim);border-color:var(--gr-b);color:var(--gr);}
-.fbtn.on-o{background:var(--or-dim);border-color:var(--or-b);color:var(--or);}
-.fbtn.on-p{background:var(--pu-dim);border-color:var(--pu-b);color:var(--pu);}
-.txsect{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;margin-bottom:13px;}
-.txrow{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:7px;cursor:pointer;transition:background 0.15s;}
-.txrow:hover{background:var(--bg);}
-.txic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
-.txic.in{background:var(--gr-dim);color:var(--gr);}
-.txic.out{background:var(--or-dim);color:var(--or);}
-.txtype{font-size:12px;font-weight:500;color:var(--txt);}
-.txdate{font-size:10px;color:var(--muted);}
-.txwtag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--bg);border:1px solid var(--bdr);color:var(--muted);}
-.txusd{font-size:13px;font-weight:600;}
-.txusd.in{color:var(--gr);}
-.txusd.out{color:var(--or);}
-.txsol{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
-.expbar{display:flex;align-items:center;justify-content:space-between;background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:13px 16px;margin-bottom:13px;flex-wrap:wrap;gap:10px;}
-.exptxt{font-size:12px;color:var(--lbl);}
-.exptxt strong{color:var(--txt);font-weight:500;}
-.expbtns{display:flex;gap:6px;flex-wrap:wrap;}
-.expbtn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;font-size:11px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;border:1px solid var(--bdr);background:none;color:var(--lbl);}
-.expbtn:hover{border-color:var(--or-b);color:var(--or);}
-.expbtn.prim{background:var(--or-dim);border-color:var(--or-b);color:var(--or);}
-.overlay{display:none;min-height:560px;background:rgba(200,190,180,0.55);align-items:flex-start;justify-content:center;border-radius:13px;margin-bottom:13px;padding:24px 16px;}
-.overlay.on{display:flex;}
-.obox{background:white;border:1px solid var(--bdr);border-radius:15px;padding:24px;max-width:460px;width:100%;position:relative;box-shadow:0 4px 24px rgba(0,0,0,0.10);}
-.oclose{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;font-family:'Sora',sans-serif;transition:all 0.2s;}
-.oclose:hover{border-color:var(--or-b);color:var(--or);}
-.obadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;margin-bottom:14px;}
-.obadge.pdf{background:var(--or-dim);border:1px solid var(--or-b);color:var(--or);}
-.obadge.nft{background:var(--pu-dim);border:1px solid var(--pu-b);color:var(--pu);}
-.otitle{font-size:17px;font-weight:600;letter-spacing:-0.3px;margin-bottom:6px;color:var(--txt);}
-.odesc{font-size:12px;color:var(--lbl);line-height:1.65;margin-bottom:14px;}
-.step-flow{display:flex;align-items:center;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
-.step-node{padding:5px 11px;border-radius:20px;font-size:11px;font-weight:500;}
-.step-node.done{background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
-.step-node.active{background:var(--or-dim);color:var(--or);border:1px solid var(--or-b);}
-.step-node.idle{background:var(--bg);color:var(--muted);border:1px solid var(--bdr);}
-.step-arr{color:var(--muted);font-size:11px;}
-.period-tabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:9px;margin-bottom:14px;}
-.ptab{flex:1;padding:7px 8px;font-size:11px;border-radius:7px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
-.ptab.on{background:white;color:var(--txt);border:1px solid var(--bdr);}
-.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px;}
-.month-btn{padding:7px 4px;font-size:11px;border-radius:7px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
-.month-btn.on{background:var(--or-dim);border-color:var(--or-b);color:var(--or);font-weight:500;}
-.year-row{display:flex;gap:6px;margin-bottom:14px;}
-.year-btn{flex:1;padding:8px;font-size:12px;border-radius:8px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
-.year-btn.on{background:var(--or-dim);border-color:var(--or-b);color:var(--or);font-weight:500;}
-.period-summary{font-size:11px;color:var(--lbl);background:var(--bg);padding:8px 12px;border-radius:7px;margin-bottom:14px;border:1px solid var(--bdr);}
-.period-summary strong{color:var(--or);}
-.pdf-section-title{font-size:10px;color:var(--lbl);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:7px;margin-top:12px;}
-.pdf-section-title:first-of-type{margin-top:0;}
-.pdf-items{display:flex;flex-direction:column;gap:5px;}
-.pdf-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;cursor:pointer;transition:all 0.2s;}
-.pdf-item:hover{border-color:var(--or-b);}
-.pdf-item.checked{border-color:var(--or-b);background:var(--or-dim);}
-.pdf-item-left{display:flex;align-items:center;gap:9px;}
-.pdf-checkbox{width:15px;height:15px;border-radius:4px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;}
-.pdf-item.checked .pdf-checkbox{background:var(--or);border-color:var(--or);}
-.pdf-item-name{font-size:12px;font-weight:500;color:var(--txt);}
-.pdf-item-sub{font-size:10px;color:var(--muted);}
-.pdf-item-val{font-size:11px;font-weight:500;color:var(--muted);}
-.pdf-item.checked .pdf-item-val{color:var(--or);}
-.odetails{background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:12px;margin-bottom:14px;}
-.orow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);}
-.orow:last-child{border:none;}
-.okey{font-size:11px;color:var(--muted);}
-.oval{font-size:11px;font-weight:500;color:var(--txt);}
-.oval.g{color:var(--gr);}
-.oval.p{color:var(--pu);}
-.action-btn{width:100%;padding:11px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;margin-bottom:7px;transition:all 0.2s;border:none;display:flex;align-items:center;justify-content:center;gap:8px;}
-.action-btn.or{background:var(--or);color:white;}
-.action-btn.or:hover{opacity:0.88;}
-.action-btn.pu{background:var(--pu);color:white;}
-.action-btn.pu:hover{opacity:0.88;}
-.action-btn.outline{background:none;border:1px solid var(--bdr);color:var(--lbl);}
-.action-btn.outline:hover{border-color:var(--or-b);color:var(--or);}
-.action-btn.gr{background:var(--gr);color:white;}
-.action-btn.gr:hover{opacity:0.88;}
-.onote{font-size:10px;color:var(--muted);text-align:center;margin-top:4px;}
-.success-icon{width:48px;height:48px;background:var(--gr-dim);border:1px solid var(--gr-b);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
-.nft-teaser{background:var(--pu-dim);border:1px solid var(--pu-b);border-radius:10px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:14px;}
-.nft-teaser-icon{width:40px;height:40px;flex-shrink:0;}
-.nft-teaser-title{font-size:13px;font-weight:600;color:var(--pu);margin-bottom:3px;}
-.nft-teaser-desc{font-size:11px;color:var(--lbl);line-height:1.5;}
-.rpbar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surf);border:1px solid var(--bdr);border-radius:11px;margin-bottom:13px;flex-wrap:wrap;}
-.rpbtn{padding:4px 11px;border-radius:20px;border:1px solid var(--bdr);background:none;color:var(--muted);font-size:11px;cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;}
-.rpbtn.on,.rpbtn:hover{background:var(--pu-dim);border-color:var(--pu-b);color:var(--pu);}
-.rsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px;}
-.rsc{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;text-align:center;}
-.rsl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px;}
-.rsv{font-size:21px;font-weight:600;letter-spacing:-0.5px;}
-.rsv.g{color:var(--gr);}
-.rsv.o{color:var(--or);}
-.rsv.p{color:var(--pu);}
-.rss{font-size:10px;color:var(--muted);margin-top:3px;}
-.cmprow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr);}
-.cmprow:last-child{border:none;}
-.cmpm{font-size:11px;color:var(--muted);min-width:28px;}
-.cmpbars{flex:1;display:flex;flex-direction:column;gap:4px;}
-.cmptrack{flex:1;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;}
-.cmpfill{height:100%;border-radius:2px;}
-.cmpfill.g{background:var(--gr);}
-.cmpfill.o{background:var(--or);}
-.cmpbr{display:flex;align-items:center;gap:5px;}
-.cmpv{font-size:10px;font-weight:500;min-width:50px;text-align:right;}
-.cmpv.g{color:var(--gr);}
-.cmpv.o{color:var(--or);}
-.cmpbal{font-size:11px;font-weight:600;min-width:56px;text-align:right;}
-.cmpbal.pos{color:var(--gr);}
-.cmpbal.neg{color:var(--or);}
-</style>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://numadessas.github.io/flui/">
+  <meta property="og:title" content="Flui — Organização Financeira para Cripto na Solana">
+  <meta property="og:description" content="Conecte suas carteiras Solana e visualize entradas, saídas e balanço. Gere relatórios para IR e proteja com NFT criptografado.">
+  <meta property="og:locale" content="pt_BR">
 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flui — Organização Financeira para Cripto na Solana">
+  <meta name="twitter:description" content="Conecte suas carteiras Solana e visualize entradas, saídas e balanço. Gere relatórios para IR e proteja com NFT criptografado.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --or:#e8702a;--gr:#2ea043;--pu:#734578;
+      --or-dim:rgba(232,112,42,0.09);--gr-dim:rgba(46,160,67,0.09);--pu-dim:rgba(115,69,120,0.09);
+      --or-b:rgba(232,112,42,0.28);--gr-b:rgba(46,160,67,0.3);--pu-b:rgba(115,69,120,0.3);
+      --bg:#f5f3f0;--surf:#ffffff;--bdr:rgba(0,0,0,0.09);
+      --txt:#1a1714;--muted:#7a746e;--lbl:#5a554f;
+    }
+    .F{font-family:'Sora',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+
+    /* NAV */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--bdr);background:rgba(255,255,255,0.96);position:sticky;top:0;z-index:100;gap:12px;}
+    .logo-txt{font-size:21px;font-weight:600;letter-spacing:-0.5px;color:var(--txt);}
+    .logo-txt em{font-style:normal;color:var(--or);}
+    .ntabs{display:flex;gap:3px;background:var(--bg);padding:3px;border-radius:10px;border:1px solid var(--bdr);}
+    .ntab{padding:6px 15px;font-size:12px;font-weight:500;border-radius:7px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;}
+    .ntab.on{background:white;color:var(--txt);border:1px solid var(--bdr);box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+    .wchip{display:flex;align-items:center;gap:7px;padding:6px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--lbl);white-space:nowrap;}
+    .wdot{width:6px;height:6px;border-radius:50%;background:var(--gr);flex-shrink:0;}
+
+    /* LAYOUT */
+    .wrap{padding:16px 18px;}
+    .view{display:none;}
+    .view.on{display:block;}
+
+    /* HERO */
+    .hero{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+    .hero-greet{font-size:11px;color:var(--muted);margin-bottom:5px;}
+    .hero-bal{font-size:32px;font-weight:600;letter-spacing:-1px;color:var(--txt);}
+    .hero-bal span{font-size:16px;color:var(--muted);font-weight:400;}
+    .hero-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;margin-top:8px;background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
+    .hstats{display:flex;gap:20px;flex-wrap:wrap;}
+    .hsl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:3px;}
+    .hsv{font-size:15px;font-weight:500;}
+    .hsv.g{color:var(--gr);}
+    .hsv.o{color:var(--or);}
+    .hsv.p{color:var(--pu);}
+
+    /* METRIC CARDS */
+    .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px;}
+    .mc{background:var(--surf);border:1px solid var(--bdr);border-radius:11px;padding:14px 16px;}
+    .mc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;}
+    .mc-val{font-size:20px;font-weight:600;letter-spacing:-0.5px;}
+    .mc-val.g{color:var(--gr);}
+    .mc-val.o{color:var(--or);}
+    .mc-val.p{color:var(--pu);}
+    .mc-sub{font-size:10px;color:var(--muted);margin-top:3px;}
+    .mc-bar{height:2px;border-radius:2px;margin-top:10px;}
+    .mc-bar.g{background:var(--gr);}
+    .mc-bar.o{background:var(--or);}
+    .mc-bar.p{background:var(--pu);}
+    .mc-bar.w{background:linear-gradient(90deg,var(--or),var(--gr));}
+
+    /* CARDS */
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
+    .fcard{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;}
+    .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    .ctitle{font-size:11px;font-weight:500;color:var(--lbl);text-transform:uppercase;letter-spacing:0.6px;}
+    .cbadge{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--bdr);color:var(--muted);cursor:pointer;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;}
+    .cbadge:hover{border-color:var(--or-b);color:var(--or);}
+
+    /* WALLET TABS */
+    .stabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:8px;margin-bottom:12px;}
+    .stab{padding:5px 12px;font-size:11px;border-radius:6px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;flex:1;text-align:center;}
+    .stab.on{background:white;color:var(--txt);border:1px solid var(--bdr);}
+
+    /* WALLET LIST */
+    .wlist{display:flex;flex-direction:column;gap:7px;}
+    .wi{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;cursor:pointer;transition:border-color 0.2s;}
+    .wi:hover{border-color:var(--or-b);}
+    .wi.sel{border-color:var(--or-b);background:var(--or-dim);}
+    .wl2{display:flex;align-items:center;gap:9px;}
+    .wav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+    .wav.a{background:var(--or-dim);color:var(--or);}
+    .wav.b{background:var(--gr-dim);color:var(--gr);}
+    .wav.c{background:var(--pu-dim);color:var(--pu);}
+    .wname{font-size:12px;font-weight:500;color:var(--txt);}
+    .waddr{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);}
+    .wbal{text-align:right;}
+    .wusd{font-size:12px;font-weight:600;color:var(--txt);}
+    .wsol{font-size:10px;color:#9945FF;margin-top:1px;font-family:'JetBrains Mono',monospace;}
+
+    /* RECORRENTES */
+    .cw-list{display:flex;flex-direction:column;gap:7px;}
+    .cw-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;}
+    .cw-left{display:flex;align-items:center;gap:9px;}
+    .cw-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+    .cw-av.e1{background:rgba(56,189,248,0.12);color:#0284c7;}
+    .cw-av.e2{background:var(--gr-dim);color:var(--gr);}
+    .cw-av.e3{background:var(--pu-dim);color:var(--pu);}
+    .cw-name{font-size:12px;font-weight:500;color:var(--txt);}
+    .cw-sub{font-size:10px;color:var(--muted);}
+    .cw-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;margin-bottom:3px;}
+    .cw-badge.rec{background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
+    .cw-badge.occ{background:var(--or-dim);color:var(--or);border:1px solid var(--or-b);}
+    .cw-total{font-size:12px;font-weight:600;color:var(--gr);}
+    .cw-freq{font-size:10px;color:var(--muted);}
+
+    /* TOKENS */
+    .tlist{display:flex;flex-direction:column;}
+    .trow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bdr);}
+    .trow:last-child{border:none;}
+    .tico{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+    .tico.sol{background:rgba(153,69,255,0.1);color:#9945FF;}
+    .tico.usdc{background:var(--or-dim);color:var(--or);}
+    .tico.jup{background:var(--gr-dim);color:var(--gr);}
+    .tico.ray{background:rgba(220,38,38,0.08);color:#dc2626;}
+    .tinfo{flex:1;min-width:0;}
+    .tname{font-size:12px;font-weight:500;color:var(--txt);}
+    .tamt{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+    .tbar{width:48px;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;flex-shrink:0;}
+    .tbar-f{height:100%;border-radius:2px;}
+    .tusd{font-size:12px;font-weight:500;min-width:56px;text-align:right;color:var(--txt);}
+    .tchg{font-size:10px;text-align:right;}
+    .tchg.up{color:var(--gr);}
+    .tchg.dn{color:#dc2626;}
+
+    /* CHART */
+    .csect{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;margin-bottom:13px;}
+    .fbtns{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap;}
+    .fbtn{padding:5px 12px;font-size:11px;border-radius:20px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;}
+    .fbtn.on-g{background:var(--gr-dim);border-color:var(--gr-b);color:var(--gr);}
+    .fbtn.on-o{background:var(--or-dim);border-color:var(--or-b);color:var(--or);}
+    .fbtn.on-p{background:var(--pu-dim);border-color:var(--pu-b);color:var(--pu);}
+
+    /* TRANSACTIONS */
+    .txsect{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;margin-bottom:13px;}
+    .txrow{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:7px;cursor:pointer;transition:background 0.15s;}
+    .txrow:hover{background:var(--bg);}
+    .txic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+    .txic.in{background:var(--gr-dim);color:var(--gr);}
+    .txic.out{background:var(--or-dim);color:var(--or);}
+    .txinfo{flex:1;min-width:0;}
+    .txtype{font-size:12px;font-weight:500;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .txdate{font-size:10px;color:var(--muted);}
+    .txwtag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--bg);border:1px solid var(--bdr);color:var(--muted);white-space:nowrap;flex-shrink:0;}
+    .txusd{font-size:13px;font-weight:600;}
+    .txusd.in{color:var(--gr);}
+    .txusd.out{color:var(--or);}
+    .txsol{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+    /* EXPORT BAR */
+    .expbar{display:flex;align-items:center;justify-content:space-between;background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:13px 16px;margin-bottom:13px;flex-wrap:wrap;gap:10px;}
+    .exptxt{font-size:12px;color:var(--lbl);}
+    .exptxt strong{color:var(--txt);font-weight:500;}
+    .expbtns{display:flex;gap:6px;flex-wrap:wrap;}
+    .expbtn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;font-size:11px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;border:1px solid var(--bdr);background:none;color:var(--lbl);}
+    .expbtn:hover{border-color:var(--or-b);color:var(--or);}
+    .expbtn.prim{background:var(--or-dim);border-color:var(--or-b);color:var(--or);}
+
+    /* OVERLAY */
+    .overlay{display:none;position:fixed;inset:0;background:rgba(180,170,160,0.6);z-index:200;align-items:center;justify-content:center;padding:16px;}
+    .overlay.on{display:flex;}
+    .obox{background:white;border:1px solid var(--bdr);border-radius:15px;padding:24px;max-width:460px;width:100%;position:relative;box-shadow:0 4px 32px rgba(0,0,0,0.14);max-height:90vh;overflow-y:auto;}
+    .oclose{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;font-family:'Sora',sans-serif;transition:all 0.2s;line-height:1;}
+    .oclose:hover{border-color:var(--or-b);color:var(--or);}
+    .obadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;margin-bottom:14px;}
+    .obadge.pdf{background:var(--or-dim);border:1px solid var(--or-b);color:var(--or);}
+    .obadge.nft{background:var(--pu-dim);border:1px solid var(--pu-b);color:var(--pu);}
+    .otitle{font-size:17px;font-weight:600;letter-spacing:-0.3px;margin-bottom:6px;color:var(--txt);}
+    .odesc{font-size:12px;color:var(--lbl);line-height:1.65;margin-bottom:14px;}
+
+    /* STEP FLOW */
+    .step-flow{display:flex;align-items:center;gap:5px;margin-bottom:18px;flex-wrap:wrap;}
+    .step-node{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+    .step-node.done{background:var(--gr-dim);color:var(--gr);border:1px solid var(--gr-b);}
+    .step-node.active{background:var(--or-dim);color:var(--or);border:1px solid var(--or-b);}
+    .step-node.idle{background:var(--bg);color:var(--muted);border:1px solid var(--bdr);}
+    .step-arr{color:var(--muted);font-size:11px;}
+
+    /* PERIOD PICKER */
+    .period-tabs{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:9px;margin-bottom:14px;}
+    .ptab{flex:1;padding:7px 8px;font-size:11px;border-radius:7px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
+    .ptab.on{background:white;color:var(--txt);border:1px solid var(--bdr);}
+    .month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px;}
+    .month-btn{padding:7px 4px;font-size:11px;border-radius:7px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
+    .month-btn.on{background:var(--or-dim);border-color:var(--or-b);color:var(--or);font-weight:500;}
+    .year-row{display:flex;gap:6px;margin-bottom:14px;}
+    .year-btn{flex:1;padding:8px;font-size:12px;border-radius:8px;border:1px solid var(--bdr);background:none;color:var(--muted);cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;text-align:center;}
+    .year-btn.on{background:var(--or-dim);border-color:var(--or-b);color:var(--or);font-weight:500;}
+    .period-summary{font-size:11px;color:var(--lbl);background:var(--bg);padding:8px 12px;border-radius:7px;margin-bottom:14px;border:1px solid var(--bdr);}
+    .period-summary strong{color:var(--or);}
+
+    /* PDF ITEMS */
+    .pdf-section-title{font-size:10px;color:var(--lbl);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:7px;margin-top:12px;}
+    .pdf-section-title:first-of-type{margin-top:0;}
+    .pdf-items{display:flex;flex-direction:column;gap:5px;}
+    .pdf-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;cursor:pointer;transition:all 0.2s;}
+    .pdf-item:hover{border-color:var(--or-b);}
+    .pdf-item.checked{border-color:var(--or-b);background:var(--or-dim);}
+    .pdf-item-left{display:flex;align-items:center;gap:9px;}
+    .pdf-checkbox{width:15px;height:15px;border-radius:4px;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;}
+    .pdf-item.checked .pdf-checkbox{background:var(--or);border-color:var(--or);}
+    .pdf-item-name{font-size:12px;font-weight:500;color:var(--txt);}
+    .pdf-item-sub{font-size:10px;color:var(--muted);}
+    .pdf-item-val{font-size:11px;font-weight:500;color:var(--muted);}
+    .pdf-item.checked .pdf-item-val{color:var(--or);}
+
+    /* DETAIL ROWS */
+    .odetails{background:var(--bg);border:1px solid var(--bdr);border-radius:9px;padding:12px;margin-bottom:14px;}
+    .orow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);}
+    .orow:last-child{border:none;}
+    .okey{font-size:11px;color:var(--muted);}
+    .oval{font-size:11px;font-weight:500;color:var(--txt);}
+    .oval.g{color:var(--gr);}
+    .oval.p{color:var(--pu);}
+
+    /* ACTION BUTTONS */
+    .action-btn{width:100%;padding:11px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Sora',sans-serif;margin-bottom:7px;transition:all 0.2s;border:none;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .action-btn.or{background:var(--or);color:white;}
+    .action-btn.or:hover{opacity:0.88;}
+    .action-btn.pu{background:var(--pu);color:white;}
+    .action-btn.pu:hover{opacity:0.88;}
+    .action-btn.outline{background:none;border:1px solid var(--bdr);color:var(--lbl);}
+    .action-btn.outline:hover{border-color:var(--or-b);color:var(--or);}
+    .action-btn.gr{background:var(--gr);color:white;}
+    .action-btn.gr:hover{opacity:0.88;}
+    .onote{font-size:10px;color:var(--muted);text-align:center;margin-top:4px;}
+    .success-icon{width:48px;height:48px;background:var(--gr-dim);border:1px solid var(--gr-b);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+    .nft-teaser{background:var(--pu-dim);border:1px solid var(--pu-b);border-radius:10px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+    .nft-teaser-icon{width:40px;height:40px;flex-shrink:0;}
+    .nft-teaser-title{font-size:13px;font-weight:600;color:var(--pu);margin-bottom:3px;}
+    .nft-teaser-desc{font-size:11px;color:var(--lbl);line-height:1.5;}
+
+    /* REPORTS */
+    .rpbar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surf);border:1px solid var(--bdr);border-radius:11px;margin-bottom:13px;flex-wrap:wrap;}
+    .rpbtn{padding:4px 11px;border-radius:20px;border:1px solid var(--bdr);background:none;color:var(--muted);font-size:11px;cursor:pointer;font-family:'Sora',sans-serif;transition:all 0.2s;}
+    .rpbtn.on,.rpbtn:hover{background:var(--pu-dim);border-color:var(--pu-b);color:var(--pu);}
+    .rsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px;}
+    .rsc{background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:16px;text-align:center;}
+    .rsl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px;}
+    .rsv{font-size:21px;font-weight:600;letter-spacing:-0.5px;}
+    .rsv.g{color:var(--gr);}
+    .rsv.o{color:var(--or);}
+    .rsv.p{color:var(--pu);}
+    .rss{font-size:10px;color:var(--muted);margin-top:3px;}
+    .cmprow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr);}
+    .cmprow:last-child{border:none;}
+    .cmpm{font-size:11px;color:var(--muted);min-width:28px;}
+    .cmpbars{flex:1;display:flex;flex-direction:column;gap:4px;}
+    .cmptrack{flex:1;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;}
+    .cmpfill{height:100%;border-radius:2px;}
+    .cmpfill.g{background:var(--gr);}
+    .cmpfill.o{background:var(--or);}
+    .cmpbr{display:flex;align-items:center;gap:5px;}
+    .cmpv{font-size:10px;font-weight:500;min-width:50px;text-align:right;}
+    .cmpv.g{color:var(--gr);}
+    .cmpv.o{color:var(--or);}
+    .cmpbal{font-size:11px;font-weight:600;min-width:56px;text-align:right;}
+    .cmpbal.pos{color:var(--gr);}
+    .cmpbal.neg{color:var(--or);}
+
+    /* ── RESPONSIVO MOBILE ── */
+    @media(max-width:640px){
+      .nav{padding:10px 14px;}
+      .wchip{display:none;}
+      .ntab{padding:6px 10px;font-size:11px;}
+      .wrap{padding:12px 14px;}
+
+      .hero{flex-direction:column;align-items:flex-start;gap:12px;padding:16px;}
+      .hero-bal{font-size:26px;}
+      .hstats{gap:16px;}
+
+      .mgrid{grid-template-columns:1fr 1fr;}
+      .mc-val{font-size:17px;}
+
+      .twoCol{grid-template-columns:1fr;}
+
+      .rsgrid{grid-template-columns:1fr;}
+
+      .expbar{flex-direction:column;align-items:flex-start;}
+      .expbtns{width:100%;}
+      .expbtn{flex:1;justify-content:center;}
+
+      .txwtag{display:none;}
+      .txrow{gap:8px;}
+
+      .obox{padding:18px 16px;border-radius:12px;}
+      .step-flow{gap:3px;}
+      .step-node{font-size:10px;padding:4px 8px;}
+
+      .cmpv{min-width:44px;font-size:9px;}
+      .cmpbal{min-width:50px;font-size:10px;}
+
+      .month-grid{grid-template-columns:repeat(3,1fr);}
+    }
+
+    @media(max-width:400px){
+      .mgrid{grid-template-columns:1fr 1fr;}
+      .mc-val{font-size:15px;}
+      .hero-bal{font-size:22px;}
+      .ntab{padding:5px 8px;font-size:10px;}
+    }
+  </style>
+</head>
+<body>
 <div class="F">
+
 <nav class="nav">
   <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="sv('dash')">
     <svg width="36" height="32" viewBox="0 0 1220.7 1080" style="display:block;">
-      <defs>
-        <style>.ni0{fill:#e8702a;}.ni1{opacity:.5;}.ni2{fill:#4ade80;}.ni3{fill:#9945ff;}</style>
-      </defs>
+      <defs><style>.ni0{fill:#e8702a;}.ni1{opacity:.5;}.ni2{fill:#4ade80;}.ni3{fill:#9945ff;}</style></defs>
       <rect class="ni0" x="334.7" y="344.3" width="811.5" height="184.1" rx="92.1" ry="92.1" transform="translate(234.1 -258.1) rotate(23.4)"/>
       <g class="ni1"><circle class="ni3" cx="360.5" cy="554.4" r="260.3"/></g>
       <g class="ni1"><circle class="ni2" cx="818.4" cy="333.6" r="144.5"/></g>
@@ -231,7 +338,7 @@
   </div>
   <div class="ntabs">
     <button class="ntab on" onclick="sv('dash')">Dashboard</button>
-    <button class="ntab" onclick="sv('rep')">Relatorios</button>
+    <button class="ntab" onclick="sv('rep')">Relatórios</button>
     <button class="ntab" onclick="sv('con')">Carteiras</button>
   </div>
   <div class="wchip"><div class="wdot"></div>3 carteiras</div>
@@ -240,61 +347,79 @@
 <!-- PDF OVERLAY -->
 <div class="overlay" id="pdf-ov">
 <div class="obox">
-  <button class="oclose" onclick="closePdf()">x</button>
-  <div class="obadge pdf">Gerar relatorio PDF</div>
+  <button class="oclose" onclick="closePdf()">&#10005;</button>
+  <div class="obadge pdf">Gerar relatório PDF</div>
   <div class="step-flow">
-    <div class="step-node active" id="sf1">1 Periodo</div>
+    <div class="step-node active" id="sf1">1 Período</div>
     <div class="step-arr">&#8594;</div>
-    <div class="step-node idle" id="sf2">2 Conteudo</div>
+    <div class="step-node idle" id="sf2">2 Conteúdo</div>
     <div class="step-arr">&#8594;</div>
     <div class="step-node idle" id="sf3">3 Confirmar</div>
     <div class="step-arr">&#8594;</div>
     <div class="step-node idle" id="sf4">4 Pronto</div>
   </div>
+
+  <!-- Passo 1 -->
   <div id="pdf-s1">
-    <div class="otitle">Qual periodo incluir?</div>
-    <div class="odesc">Escolha o intervalo de tempo que o relatorio vai cobrir.</div>
+    <div class="otitle">Qual período incluir?</div>
+    <div class="odesc">Escolha o intervalo de tempo que o relatório vai cobrir.</div>
     <div class="period-tabs">
       <button class="ptab on" id="pt-m" onclick="setPeriodTab('m')">Mensal</button>
-      <button class="ptab" id="pt-p" onclick="setPeriodTab('p')">Por periodo</button>
+      <button class="ptab" id="pt-p" onclick="setPeriodTab('p')">Por período</button>
       <button class="ptab" id="pt-a" onclick="setPeriodTab('a')">Anual</button>
     </div>
-    <div id="period-m"><div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione o mes:</div><div class="month-grid" id="month-grid-m"></div><div class="year-row" id="year-row-m"></div></div>
-    <div id="period-p" style="display:none;"><div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione os meses (pode escolher varios):</div><div class="month-grid" id="month-grid-p"></div><div class="year-row" id="year-row-p"></div></div>
-    <div id="period-a" style="display:none;"><div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione o ano:</div><div class="year-row" id="year-row-a"></div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Inclui todos os 12 meses do ano selecionado.</div></div>
-    <div class="period-summary" id="period-summary">Periodo selecionado: <strong id="ps-label">Abril 2026</strong></div>
+    <div id="period-m">
+      <div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione o mês:</div>
+      <div class="month-grid" id="month-grid-m"></div>
+      <div class="year-row" id="year-row-m"></div>
+    </div>
+    <div id="period-p" style="display:none;">
+      <div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione os meses (pode escolher vários):</div>
+      <div class="month-grid" id="month-grid-p"></div>
+      <div class="year-row" id="year-row-p"></div>
+    </div>
+    <div id="period-a" style="display:none;">
+      <div style="font-size:11px;color:var(--lbl);margin-bottom:8px;">Selecione o ano:</div>
+      <div class="year-row" id="year-row-a"></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Inclui todos os 12 meses do ano selecionado.</div>
+    </div>
+    <div class="period-summary">Período selecionado: <strong id="ps-label">Abril 2026</strong></div>
     <button class="action-btn or" onclick="goS2()">Continuar &#8594;</button>
   </div>
+
+  <!-- Passo 2 -->
   <div id="pdf-s2" style="display:none;">
-    <div class="otitle">O que incluir no relatorio?</div>
-    <div class="odesc">Itens desmarcados nao aparecem no PDF final.</div>
+    <div class="otitle">O que incluir no relatório?</div>
+    <div class="odesc">Itens desmarcados não aparecem no PDF final.</div>
     <div class="pdf-section-title">Carteiras</div>
     <div class="pdf-items">
-      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Salario</div><div class="pdf-item-sub">7xKp...mN4a</div></div></div><div class="pdf-item-val">$14.320</div></div>
+      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Salário</div><div class="pdf-item-sub">7xKp...mN4a</div></div></div><div class="pdf-item-val">$14.320</div></div>
       <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Freelance</div><div class="pdf-item-sub">3mRt...kQ8j</div></div></div><div class="pdf-item-val">$8.940</div></div>
       <div class="pdf-item" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"></div><div><div class="pdf-item-name">Investimentos</div><div class="pdf-item-sub">9pLs...wT2x</div></div></div><div class="pdf-item-val">$5.481</div></div>
     </div>
     <div class="pdf-section-title">Categorias</div>
     <div class="pdf-items">
-      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Entradas recebidas</div><div class="pdf-item-sub">47 transacoes</div></div></div><div class="pdf-item-val">+$8.420</div></div>
-      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Saidas enviadas</div><div class="pdf-item-sub">31 transacoes</div></div></div><div class="pdf-item-val">$7.186</div></div>
-      <div class="pdf-item" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"></div><div><div class="pdf-item-name">Swaps e trocas</div><div class="pdf-item-sub">12 operacoes</div></div></div><div class="pdf-item-val">neutro</div></div>
+      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Entradas recebidas</div><div class="pdf-item-sub">47 transações</div></div></div><div class="pdf-item-val">+$8.420</div></div>
+      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Saídas enviadas</div><div class="pdf-item-sub">31 transações</div></div></div><div class="pdf-item-val">$7.186</div></div>
+      <div class="pdf-item" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"></div><div><div class="pdf-item-name">Swaps e trocas</div><div class="pdf-item-sub">12 operações</div></div></div><div class="pdf-item-val">neutro</div></div>
       <div class="pdf-item" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"></div><div><div class="pdf-item-name">Airdrops recebidos</div><div class="pdf-item-sub">3 eventos</div></div></div><div class="pdf-item-val">+$420</div></div>
-      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Conversao para BRL</div><div class="pdf-item-sub">Taxa historica por data de tx</div></div></div><div class="pdf-item-val">oraculos</div></div>
+      <div class="pdf-item checked" onclick="togglePdf(this)"><div class="pdf-item-left"><div class="pdf-checkbox"><svg width="9" height="9" viewBox="0 0 9 9"><polyline points="1,5 3.5,7.5 8,2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="pdf-item-name">Conversão para BRL</div><div class="pdf-item-sub">Taxa histórica por data de tx</div></div></div><div class="pdf-item-val">oráculos</div></div>
     </div>
     <div style="display:flex;gap:7px;margin-top:14px;">
       <button class="action-btn outline" style="margin-bottom:0;" onclick="goS1()">&#8592; Voltar</button>
       <button class="action-btn or" style="margin-bottom:0;" onclick="goS3()">Continuar &#8594;</button>
     </div>
   </div>
+
+  <!-- Passo 3 -->
   <div id="pdf-s3" style="display:none;">
     <div class="otitle">Confirmar e pagar</div>
-    <div class="odesc">Uma transacao sera enviada para gerar e registrar o relatorio on-chain.</div>
+    <div class="odesc">Uma transação será enviada para gerar e registrar o relatório on-chain.</div>
     <div class="odetails">
-      <div class="orow"><span class="okey">Periodo</span><span class="oval" id="confirm-period">Abril 2026</span></div>
+      <div class="orow"><span class="okey">Período</span><span class="oval" id="confirm-period">Abril 2026</span></div>
       <div class="orow"><span class="okey">Carteiras</span><span class="oval">2 de 3</span></div>
-      <div class="orow"><span class="okey">Transacoes</span><span class="oval">78 tx</span></div>
-      <div class="orow"><span class="okey">Taxa de geracao</span><span class="oval g">0.002 SOL</span></div>
+      <div class="orow"><span class="okey">Transações</span><span class="oval">78 tx</span></div>
+      <div class="orow"><span class="okey">Taxa de geração</span><span class="oval g">0.002 SOL</span></div>
       <div class="orow"><span class="okey">Taxa Flui</span><span class="oval g">0.001 SOL</span></div>
     </div>
     <div style="display:flex;gap:7px;">
@@ -302,11 +427,13 @@
       <button class="action-btn or" style="margin-bottom:0;" onclick="goS4()">Assinar e gerar PDF</button>
     </div>
   </div>
+
+  <!-- Passo 4 -->
   <div id="pdf-s4" style="display:none;">
     <div style="text-align:center;padding:8px 0 16px;">
       <div class="success-icon"><svg width="22" height="22" viewBox="0 0 22 22"><polyline points="4,11 9,16 18,6" stroke="#2ea043" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div style="font-size:16px;font-weight:600;color:var(--txt);margin-bottom:5px;">Relatorio gerado com sucesso!</div>
-      <div style="font-size:12px;color:var(--muted);">Seu PDF esta pronto para download.</div>
+      <div style="font-size:16px;font-weight:600;color:var(--txt);margin-bottom:5px;">Relatório gerado com sucesso!</div>
+      <div style="font-size:12px;color:var(--muted);">Seu PDF está pronto para download.</div>
     </div>
     <div class="odetails">
       <div class="orow"><span class="okey">Arquivo</span><span class="oval g">flui_relatorio_abr2026.pdf</span></div>
@@ -323,7 +450,7 @@
       </svg>
       <div>
         <div class="nft-teaser-title">Quer proteger com NFT?</div>
-        <div class="nft-teaser-desc">Registre este relatorio para ter uma copia segura e criptografada. Apenas suas carteiras poderao abri-lo. Transacao separada e opcional.</div>
+        <div class="nft-teaser-desc">Registre este relatório como NFT criptografado na Solana. Apenas suas carteiras poderão abri-lo. Transação separada e opcional.</div>
       </div>
     </div>
     <button class="action-btn pu" onclick="openNft()">Mintar como NFT criptografado</button>
@@ -335,7 +462,7 @@
 <!-- NFT OVERLAY -->
 <div class="overlay" id="nft-ov">
 <div class="obox">
-  <button class="oclose" onclick="document.getElementById('nft-ov').classList.remove('on')">x</button>
+  <button class="oclose" onclick="document.getElementById('nft-ov').classList.remove('on')">&#10005;</button>
   <div class="obadge nft">NFT criptografado</div>
   <div style="text-align:center;margin-bottom:14px;">
     <svg width="64" height="56" viewBox="0 0 1220.7 1080" style="display:block;margin:0 auto;">
@@ -346,17 +473,17 @@
       <rect class="nn0" x="231.8" y="582.2" width="811.5" height="184.1" rx="92.1" ry="92.1" transform="translate(320.1 -197.7) rotate(23.4)"/>
     </svg>
   </div>
-  <div class="otitle">Mintar relatorio como NFT</div>
-  <div class="odesc">Este relatorio sera mintado como NFT com criptografia assimetrica. So as carteiras vinculadas conseguem descriptografar e visualizar o conteudo.</div>
+  <div class="otitle">Mintar relatório como NFT</div>
+  <div class="odesc">Este relatório será mintado como NFT com criptografia assimétrica. Só as carteiras vinculadas conseguem descriptografar e visualizar o conteúdo.</div>
   <div class="odetails">
-    <div class="orow"><span class="okey">Relatorio base</span><span class="oval g">Abril 2026 (ja gerado)</span></div>
+    <div class="orow"><span class="okey">Relatório base</span><span class="oval g">Abril 2026 (já gerado)</span></div>
     <div class="orow"><span class="okey">Carteiras autorizadas</span><span class="oval">2 carteiras</span></div>
     <div class="orow"><span class="okey">Custo de mint</span><span class="oval g">0.001 SOL</span></div>
-    <div class="orow"><span class="okey">Acesso</span><span class="oval p">Somente voce</span></div>
+    <div class="orow"><span class="okey">Acesso</span><span class="oval p">Somente você</span></div>
   </div>
   <button class="action-btn pu" onclick="document.getElementById('nft-ov').classList.remove('on')">Confirmar e mintar NFT</button>
   <button class="action-btn outline" onclick="document.getElementById('nft-ov').classList.remove('on')">Cancelar</button>
-  <div class="onote">Criptografia assimetrica / sem custodia / imutavel</div>
+  <div class="onote">Criptografia assimétrica / sem custódia / imutável</div>
 </div>
 </div>
 
@@ -365,21 +492,21 @@
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="hero-greet">Patrimonio total / Abril 2026</div>
+      <div class="hero-greet">Patrimônio total / Abril 2026</div>
       <div class="hero-bal"><span>$</span>28.741,50</div>
-      <div class="hero-pill">+$1.234 este mes (+4,5%)</div>
+      <div class="hero-pill">+$1.234 este mês (+4,5%)</div>
     </div>
     <div class="hstats">
       <div><div class="hsl">Entradas</div><div class="hsv g">+$8.420</div></div>
-      <div><div class="hsl">Saidas</div><div class="hsv o">$7.186</div></div>
-      <div><div class="hsl">Balanco</div><div class="hsv p">+$1.234</div></div>
+      <div><div class="hsl">Saídas</div><div class="hsv o">$7.186</div></div>
+      <div><div class="hsl">Balanço</div><div class="hsv p">+$1.234</div></div>
     </div>
   </div>
   <div class="mgrid">
-    <div class="mc"><div class="mc-lbl">Total Entradas</div><div class="mc-val g">$8.420</div><div class="mc-sub">47 transacoes</div><div class="mc-bar g"></div></div>
-    <div class="mc"><div class="mc-lbl">Total Saidas</div><div class="mc-val o">$7.186</div><div class="mc-sub">31 transacoes</div><div class="mc-bar o"></div></div>
-    <div class="mc"><div class="mc-lbl">Balanco Mensal</div><div class="mc-val p">+$1.234</div><div class="mc-sub">53,9% de entrada</div><div class="mc-bar w"></div></div>
-    <div class="mc"><div class="mc-lbl">Tokens Unicos</div><div class="mc-val" style="color:#9945FF;">12</div><div class="mc-sub">Em 3 carteiras</div><div class="mc-bar" style="background:#9945FF;"></div></div>
+    <div class="mc"><div class="mc-lbl">Total Entradas</div><div class="mc-val g">$8.420</div><div class="mc-sub">47 transações</div><div class="mc-bar g"></div></div>
+    <div class="mc"><div class="mc-lbl">Total Saídas</div><div class="mc-val o">$7.186</div><div class="mc-sub">31 transações</div><div class="mc-bar o"></div></div>
+    <div class="mc"><div class="mc-lbl">Balanço Mensal</div><div class="mc-val p">+$1.234</div><div class="mc-sub">53,9% de entrada</div><div class="mc-bar w"></div></div>
+    <div class="mc"><div class="mc-lbl">Tokens Únicos</div><div class="mc-val" style="color:#9945FF;">12</div><div class="mc-sub">Em 3 carteiras</div><div class="mc-bar" style="background:#9945FF;"></div></div>
   </div>
   <div class="twoCol">
     <div class="fcard">
@@ -390,7 +517,7 @@
       </div>
       <div id="wt-0">
         <div class="wlist">
-          <div class="wi sel"><div class="wl2"><div class="wav a">SA</div><div><div class="wname">Salario</div><div class="waddr">7xKp...mN4a</div></div></div><div class="wbal"><div class="wusd">$14.320</div><div class="wsol">84,2 SOL</div></div></div>
+          <div class="wi sel"><div class="wl2"><div class="wav a">SA</div><div><div class="wname">Salário</div><div class="waddr">7xKp...mN4a</div></div></div><div class="wbal"><div class="wusd">$14.320</div><div class="wsol">84,2 SOL</div></div></div>
           <div class="wi"><div class="wl2"><div class="wav b">FR</div><div><div class="wname">Freelance</div><div class="waddr">3mRt...kQ8j</div></div></div><div class="wbal"><div class="wusd">$8.940</div><div class="wsol">52,6 SOL</div></div></div>
           <div class="wi"><div class="wl2"><div class="wav c">INV</div><div><div class="wname">Investimentos</div><div class="waddr">9pLs...wT2x</div></div></div><div class="wbal"><div class="wusd">$5.481</div><div class="wsol">32,2 SOL</div></div></div>
         </div>
@@ -398,7 +525,7 @@
       <div id="wt-1" style="display:none;">
         <div style="font-size:10px;color:var(--muted);margin-bottom:10px;line-height:1.5;">Carteiras que te pagaram em 3 ou mais meses consecutivos.</div>
         <div class="cw-list">
-          <div class="cw-item"><div class="cw-left"><div class="cw-av e1">AC</div><div><div class="cw-name">Agencia Criativa</div><div class="cw-sub">B3mR...7Kp</div></div></div><div style="text-align:right;"><div class="cw-badge rec">Recorrente</div><div class="cw-total">+$10.800</div><div class="cw-freq">4 meses / mensal</div></div></div>
+          <div class="cw-item"><div class="cw-left"><div class="cw-av e1">AC</div><div><div class="cw-name">Agência Criativa</div><div class="cw-sub">B3mR...7Kp</div></div></div><div style="text-align:right;"><div class="cw-badge rec">Recorrente</div><div class="cw-total">+$10.800</div><div class="cw-freq">4 meses / mensal</div></div></div>
           <div class="cw-item"><div class="cw-left"><div class="cw-av e2">TS</div><div><div class="cw-name">Tech Startup SA</div><div class="cw-sub">9pLx...W2t</div></div></div><div style="text-align:right;"><div class="cw-badge rec">Recorrente</div><div class="cw-total">+$8.400</div><div class="cw-freq">3 meses / mensal</div></div></div>
           <div class="cw-item"><div class="cw-left"><div class="cw-av e3">DS</div><div><div class="cw-name">Design Studio MG</div><div class="cw-sub">4kQs...n8Lp</div></div></div><div style="text-align:right;"><div class="cw-badge occ">Ocasional</div><div class="cw-total">+$2.100</div><div class="cw-freq">2 meses / irregular</div></div></div>
         </div>
@@ -409,7 +536,7 @@
       <div class="tlist">
         <div class="trow"><div class="tico sol">SOL</div><div class="tinfo"><div class="tname">Solana</div><div class="tamt">169,0 SOL</div></div><div class="tbar"><div class="tbar-f" style="width:70%;background:#9945FF;"></div></div><div><div class="tusd">$21.590</div><div class="tchg up">+3,2%</div></div></div>
         <div class="trow"><div class="tico usdc">USDC</div><div class="tinfo"><div class="tname">USD Coin</div><div class="tamt">4.200 USDC</div></div><div class="tbar"><div class="tbar-f" style="width:45%;background:var(--or);"></div></div><div><div class="tusd">$4.200</div><div class="tchg up">0,0%</div></div></div>
-        <div class="trow"><div class="tico jup">JUP</div><div class="tinfo"><div class="tname">Jupiter</div><div class="tamt">1.840 JUP</div></div><div class="tbar"><div class="tbar-f" style="width:30%;background:var(--gr);"></div></div><div><div class="tusd">$1.820</div><div class="tchg dn">-1,4%</div></div></div>
+        <div class="trow"><div class="tico jup">JUP</div><div class="tinfo"><div class="tname">Jupiter</div><div class="tamt">1.840 JUP</div></div><div class="tbar"><div class="tbar-f" style="width:30%;background:var(--gr);"></div></div><div><div class="tusd">$1.820</div><div class="tchg dn">&#8722;1,4%</div></div></div>
         <div class="trow"><div class="tico ray">RAY</div><div class="tinfo"><div class="tname">Raydium</div><div class="tamt">620 RAY</div></div><div class="tbar"><div class="tbar-f" style="width:18%;background:#dc2626;"></div></div><div><div class="tusd">$780</div><div class="tchg up">+5,8%</div></div></div>
       </div>
     </div>
@@ -418,26 +545,26 @@
     <div class="ch"><div class="ctitle">Fluxo Financeiro 2026</div></div>
     <div class="fbtns">
       <button class="fbtn on-g">Entradas</button>
-      <button class="fbtn on-o">Saidas</button>
+      <button class="fbtn on-o">Saídas</button>
       <button class="fbtn on-p">Mensal</button>
       <button class="fbtn">Trimestral</button>
     </div>
     <div style="position:relative;width:100%;height:190px;"><canvas id="flowC"></canvas></div>
   </div>
   <div class="txsect">
-    <div class="ch"><div class="ctitle">Transacoes Recentes</div><button class="cbadge">Ver todas</button></div>
+    <div class="ch"><div class="ctitle">Transações Recentes</div><button class="cbadge">Ver todas</button></div>
     <div>
-      <div class="txrow"><div class="txic in">&#8595;</div><div><div class="txtype">Recebido de Agencia Criativa</div><div class="txdate">Hoje, 14:32</div></div><span class="txwtag">Freelance</span><div style="margin-left:auto;text-align:right;"><div class="txusd in">+$2.800</div><div class="txsol">+16,47 SOL</div></div></div>
-      <div class="txrow"><div class="txic out">&#8593;</div><div><div class="txtype">Enviado para Exchange</div><div class="txdate">Hoje, 09:15</div></div><span class="txwtag">Investimentos</span><div style="margin-left:auto;text-align:right;"><div class="txusd out">$1.500</div><div class="txsol">8,82 SOL</div></div></div>
-      <div class="txrow"><div class="txic in">&#8595;</div><div><div class="txtype">Recebido de Tech Startup SA</div><div class="txdate">31/03, 18:00</div></div><span class="txwtag">Salario</span><div style="margin-left:auto;text-align:right;"><div class="txusd in">+$4.200</div><div class="txsol">+24,71 SOL</div></div></div>
-      <div class="txrow"><div class="txic out">&#8593;</div><div><div class="txtype">Swap SOL para USDC</div><div class="txdate">30/03, 22:47</div></div><span class="txwtag">Salario</span><div style="margin-left:auto;text-align:right;"><div class="txusd out">$850</div><div class="txsol">5,00 SOL</div></div></div>
+      <div class="txrow"><div class="txic in">&#8595;</div><div class="txinfo"><div class="txtype">Recebido de Agência Criativa</div><div class="txdate">Hoje, 14:32</div></div><span class="txwtag">Freelance</span><div style="margin-left:auto;text-align:right;flex-shrink:0;"><div class="txusd in">+$2.800</div><div class="txsol">+16,47 SOL</div></div></div>
+      <div class="txrow"><div class="txic out">&#8593;</div><div class="txinfo"><div class="txtype">Enviado para Exchange</div><div class="txdate">Hoje, 09:15</div></div><span class="txwtag">Investimentos</span><div style="margin-left:auto;text-align:right;flex-shrink:0;"><div class="txusd out">&#8722;$1.500</div><div class="txsol">8,82 SOL</div></div></div>
+      <div class="txrow"><div class="txic in">&#8595;</div><div class="txinfo"><div class="txtype">Recebido de Tech Startup SA</div><div class="txdate">31/03, 18:00</div></div><span class="txwtag">Salário</span><div style="margin-left:auto;text-align:right;flex-shrink:0;"><div class="txusd in">+$4.200</div><div class="txsol">+24,71 SOL</div></div></div>
+      <div class="txrow"><div class="txic out">&#8593;</div><div class="txinfo"><div class="txtype">Swap SOL para USDC</div><div class="txdate">30/03, 22:47</div></div><span class="txwtag">Salário</span><div style="margin-left:auto;text-align:right;flex-shrink:0;"><div class="txusd out">&#8722;$850</div><div class="txsol">5,00 SOL</div></div></div>
     </div>
   </div>
   <div class="expbar">
-    <div class="exptxt"><strong>Relatorio pronto:</strong> Abril 2026 / 3 carteiras / 78 transacoes</div>
+    <div class="exptxt"><strong>Relatório pronto:</strong> Abril 2026 / 3 carteiras / 78 transações</div>
     <div class="expbtns">
-      <button class="expbtn" onclick="sv('rep')">Ver Relatorio</button>
-      <button class="expbtn prim" onclick="openPdf()">&#8595; Gerar Relatorio</button>
+      <button class="expbtn" onclick="sv('rep')">Ver Relatório</button>
+      <button class="expbtn prim" onclick="openPdf()">&#8595; Gerar Relatório</button>
     </div>
   </div>
 </div>
@@ -447,15 +574,15 @@
 <div id="v-rep" class="view">
 <div class="wrap">
   <div class="rpbar">
-    <span style="font-size:11px;color:var(--muted);">Periodo:</span>
+    <span style="font-size:11px;color:var(--muted);">Período:</span>
     <button class="rpbtn">Jan</button><button class="rpbtn">Fev</button><button class="rpbtn">Mar</button><button class="rpbtn on">Abr</button><button class="rpbtn">T1</button><button class="rpbtn on">2026</button>
     <span style="flex:1"></span>
-    <button class="expbtn prim" style="font-size:11px;padding:5px 12px;" onclick="openPdf()">&#8595; Gerar Relatorio</button>
+    <button class="expbtn prim" style="font-size:11px;padding:5px 12px;" onclick="openPdf()">&#8595; Gerar Relatório</button>
   </div>
   <div class="rsgrid">
     <div class="rsc"><div class="rsl">Total Recebido</div><div class="rsv g">$8.420</div><div class="rss">47 entradas / Abr 2026</div></div>
-    <div class="rsc"><div class="rsl">Total Enviado</div><div class="rsv o">$7.186</div><div class="rss">31 saidas / Abr 2026</div></div>
-    <div class="rsc"><div class="rsl">Balanco Liquido</div><div class="rsv p">+$1.234</div><div class="rss">Lucro em Abr 2026</div></div>
+    <div class="rsc"><div class="rsl">Total Enviado</div><div class="rsv o">$7.186</div><div class="rss">31 saídas / Abr 2026</div></div>
+    <div class="rsc"><div class="rsl">Balanço Líquido</div><div class="rsv p">+$1.234</div><div class="rss">Lucro em Abr 2026</div></div>
   </div>
   <div class="fcard" style="margin-bottom:13px;">
     <div class="ch"><div class="ctitle">Comparativo Mensal 2026</div></div>
@@ -468,7 +595,7 @@
 </div>
 </div>
 
-<!-- CONNECT -->
+<!-- CARTEIRAS -->
 <div id="v-con" class="view">
 <div class="wrap">
   <div style="background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:36px;text-align:center;max-width:440px;margin:0 auto;">
@@ -480,14 +607,15 @@
       <rect class="nc0" x="231.8" y="582.2" width="811.5" height="184.1" rx="92.1" ry="92.1" transform="translate(320.1 -197.7) rotate(23.4)"/>
     </svg>
     <div style="font-size:19px;font-weight:600;letter-spacing:-0.4px;margin-bottom:7px;color:var(--txt);">Conecte sua Carteira</div>
-    <div style="font-size:12px;color:var(--lbl);line-height:1.65;margin-bottom:22px;">Apenas leitura on-chain. Seus ativos ficam em sua custodia. O Flui nunca pede chaves privadas.</div>
-    <button onclick="sv('dash')" style="display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--or-dim);border:1px solid var(--or-b);border-radius:9px;font-size:12px;font-weight:500;color:var(--or);cursor:pointer;font-family:Sora,sans-serif;margin:0 auto 8px;">Conectar Phantom / Solflare</button>
-    <button onclick="sv('dash')" style="display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--pu-dim);border:1px solid var(--pu-b);border-radius:9px;font-size:12px;font-weight:500;color:var(--pu);cursor:pointer;font-family:Sora,sans-serif;margin:0 auto;">Inserir endereco manualmente</button>
-    <div style="font-size:10px;color:var(--muted);margin-top:16px;">Privacidade garantida / Sem custodia / Apenas leitura</div>
+    <div style="font-size:12px;color:var(--lbl);line-height:1.65;margin-bottom:22px;">Apenas leitura on-chain. Seus ativos ficam em sua custódia. O Flui nunca pede chaves privadas.</div>
+    <button onclick="sv('dash')" style="display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--or-dim);border:1px solid var(--or-b);border-radius:9px;font-size:12px;font-weight:500;color:var(--or);cursor:pointer;font-family:'Sora',sans-serif;margin:0 auto 8px;">Conectar Phantom / Solflare</button>
+    <button onclick="sv('dash')" style="display:flex;align-items:center;gap:9px;padding:11px 20px;background:var(--pu-dim);border:1px solid var(--pu-b);border-radius:9px;font-size:12px;font-weight:500;color:var(--pu);cursor:pointer;font-family:'Sora',sans-serif;margin:0 auto;">Inserir endereço manualmente</button>
+    <div style="font-size:10px;color:var(--muted);margin-top:16px;">Privacidade garantida / Sem custódia / Apenas leitura</div>
   </div>
 </div>
 </div>
-</div>
+
+</div><!-- .F -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
@@ -519,7 +647,7 @@ function buildYearRow(id,multi,mode){
   YEARS.forEach(function(y){
     var btn=document.createElement('button');
     var isOn=mode==='a'?(y===selYearA):(selPeriodTab==='p'?(y===selYearP):(y===selYearM));
-    btn.className='year-btn'+(isOn?' on':'');btn.textContent=y;
+    btn.className='year-btn'+(isOn?' on':'');btn.textContent=String(y);
     btn.onclick=function(){
       if(mode==='a'){selYearA=y;}else if(selPeriodTab==='p'){selYearP=y;}else{selYearM=y;}
       buildYearRow(id,multi,mode);updateSummary();
@@ -549,7 +677,8 @@ function sv(v){
 }
 function switchTab(idx,btn){
   document.querySelectorAll('.stab').forEach(function(t){t.classList.remove('on');});btn.classList.add('on');
-  document.getElementById('wt-0').style.display=idx===0?'block':'none';document.getElementById('wt-1').style.display=idx===1?'block':'none';
+  document.getElementById('wt-0').style.display=idx===0?'block':'none';
+  document.getElementById('wt-1').style.display=idx===1?'block':'none';
 }
 function togglePdf(el){
   el.classList.toggle('checked');var cb=el.querySelector('.pdf-checkbox');
@@ -565,14 +694,53 @@ function showPdfStep(n){
     var sf=document.getElementById('sf'+i);if(sf)sf.className='step-node '+(i<n?'done':(i===n?'active':'idle'));
   });
 }
-var months=['Jan','Fev','Mar','Abr'],ins=[6200,7100,5900,8420],outs=[5800,6200,6100,7186];
-new Chart(document.getElementById('flowC'),{type:'bar',data:{labels:months,datasets:[{label:'Entradas',data:ins,backgroundColor:'rgba(46,160,67,0.35)',borderColor:'#2ea043',borderWidth:1,borderRadius:4},{label:'Saidas',data:outs.map(function(v){return -v;}),backgroundColor:'rgba(232,112,42,0.3)',borderColor:'#e8702a',borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10}}},y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10},callback:function(v){return '$'+(Math.abs(v)/1000).toFixed(1)+'k';}}}}}});
+
+var months=['Jan','Fev','Mar','Abr'];
+var ins=[6200,7100,5900,8420];
+var outs=[5800,6200,6100,7186];
+
+new Chart(document.getElementById('flowC'),{
+  type:'bar',
+  data:{labels:months,datasets:[
+    {label:'Entradas',data:ins,backgroundColor:'rgba(46,160,67,0.35)',borderColor:'#2ea043',borderWidth:1,borderRadius:4},
+    {label:'Saidas',data:outs.map(function(v){return -v;}),backgroundColor:'rgba(232,112,42,0.3)',borderColor:'#e8702a',borderWidth:1,borderRadius:4}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+    x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10}}},
+    y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10},callback:function(v){return '$'+(Math.abs(v)/1000).toFixed(1)+'k';}}}
+  }}
+});
+
 var repBuilt=false;
 function buildRep(){
   if(repBuilt)return;repBuilt=true;
-  var rows=document.getElementById('cmp-rows'),mx=Math.max.apply(null,ins.concat(outs));
-  months.forEach(function(m,i){var bal=ins[i]-outs[i];var d=document.createElement('div');d.className='cmprow';d.innerHTML='<div class="cmpm">'+m+'</div><div class="cmpbars"><div class="cmpbr"><div class="cmptrack"><div class="cmpfill g" style="width:'+Math.round(ins[i]/mx*100)+'%"></div></div></div><div class="cmpbr"><div class="cmptrack"><div class="cmpfill o" style="width:'+Math.round(outs[i]/mx*100)+'%"></div></div></div></div><div class="cmpv g">$'+ins[i].toLocaleString('pt-BR')+'</div><div class="cmpv o">$'+outs[i].toLocaleString('pt-BR')+'</div><div class="cmpbal '+(bal>=0?'pos':'neg')+'">'+(bal>=0?'+':'')+'$'+Math.abs(bal).toLocaleString('pt-BR')+'</div>';rows.appendChild(d);});
-  new Chart(document.getElementById('repC'),{type:'line',data:{labels:months,datasets:[{label:'Entradas',data:ins,borderColor:'#2ea043',backgroundColor:'rgba(46,160,67,0.07)',tension:0.4,pointBackgroundColor:'#2ea043',pointRadius:4,fill:true},{label:'Saidas',data:outs,borderColor:'#e8702a',backgroundColor:'rgba(232,112,42,0.07)',tension:0.4,pointBackgroundColor:'#e8702a',pointRadius:4,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10}}},y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10},callback:function(v){return '$'+v.toLocaleString('pt-BR');}}}}}});
+  var rows=document.getElementById('cmp-rows');
+  var mx=Math.max.apply(null,ins.concat(outs));
+  months.forEach(function(m,i){
+    var bal=ins[i]-outs[i];
+    var d=document.createElement('div');d.className='cmprow';
+    d.innerHTML='<div class="cmpm">'+m+'</div>'
+      +'<div class="cmpbars"><div class="cmpbr"><div class="cmptrack"><div class="cmpfill g" style="width:'+Math.round(ins[i]/mx*100)+'%"></div></div></div>'
+      +'<div class="cmpbr"><div class="cmptrack"><div class="cmpfill o" style="width:'+Math.round(outs[i]/mx*100)+'%"></div></div></div></div>'
+      +'<div class="cmpv g">$'+ins[i].toLocaleString('pt-BR')+'</div>'
+      +'<div class="cmpv o">$'+outs[i].toLocaleString('pt-BR')+'</div>'
+      +'<div class="cmpbal '+(bal>=0?'pos':'neg')+'">'+(bal>=0?'+':'&#8722;')+'$'+Math.abs(bal).toLocaleString('pt-BR')+'</div>';
+    rows.appendChild(d);
+  });
+  new Chart(document.getElementById('repC'),{
+    type:'line',
+    data:{labels:months,datasets:[
+      {label:'Entradas',data:ins,borderColor:'#2ea043',backgroundColor:'rgba(46,160,67,0.07)',tension:0.4,pointBackgroundColor:'#2ea043',pointRadius:4,fill:true},
+      {label:'Saidas',data:outs,borderColor:'#e8702a',backgroundColor:'rgba(232,112,42,0.07)',tension:0.4,pointBackgroundColor:'#e8702a',pointRadius:4,fill:true}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      x:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{color:'#7a746e',font:{size:10},callback:function(v){return '$'+v.toLocaleString('pt-BR');}}}
+    }}
+  });
 }
+
 buildPeriodPickers();
 </script>
+</body>
+</html>
